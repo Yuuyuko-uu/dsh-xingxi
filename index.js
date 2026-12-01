@@ -42,6 +42,21 @@ const 根目录 = join(家, 'xingxi')
 const 档案根 = join(根目录, '会话')
 const 配置文件 = join(根目录, 'config.json')
 
+// ⭐ 0.4.9：派出去的工人用**固定工位**当 cwd，不再用她的档案目录。
+//
+//   以前 `create()` 的 `meta.cwd` 直接写档案文件夹（`…/会话/<会话>/记忆档案-…`），后果两条：
+//   ① DSH 把每个档案目录都当成一个新工作区 —— 侧栏「未分组」里冒出一串
+//      「记忆档案-会话1_xxx」，清都清不完（用户实报：清了 25 个工人 + 13 个假工作区）；
+//   ② 星汐「这是不是自己的会话」只认 `<家>/xingxi` 里面的路径，档案目录在它外面 →
+//      这些工人既过滤不掉，又会混进会话列表被当成可以拾星的源会话。
+//   现在工人都落在 `<家>/xingxi/临时/工位` 这一个目录里：路线一改，两个毛病一起没了。
+//   档案还是通过「绑定」给它（见 派一批 末尾），工具读到的仍是那个文件夹，一字不差。
+const 工位目录 = join(根目录, '临时', '工位')
+function 备工位() {
+  try { mkdirSync(工位目录, { recursive: true }) } catch (e) {}
+  return 工位目录
+}
+
 // ═══════════════════════════════════════════════════════
 // ⭐ 0.4.6（群友实报）：这个会话是不是**星汐自己**派出去干活的？
 //
@@ -262,6 +277,29 @@ export function 解析一个文件(路径, 相对名) {
     const 日星 = 解析日记体(文, 基, 文件日期)
     if (日星.length) return 日星
   }
+
+  // ② ⭐ 0.4.9：**散文体日记** —— 文件名正好是一个日期，就当那一天的一颗星。
+  //
+  //   用户实报：星汐自己写出来的日记是散文（正常的人话），可上面那支要求
+  //   「`## 2026-08` 月份标题」+「`- **10-19**：` 条目」**两个条件同时成立**，
+  //   散文一篇都不满足 → 26 篇日记一颗星都出不来，星图上全是空的。
+  //   现在文件名是 `2026-10-19.md` 就直接收：日期取文件名，正文整篇就是这一天的内容。
+  //   只认**文件名正好是日期**这一种（`记忆卡.md`、`总览-2026.md` 之类照旧走下面的解析），
+  //   免得把别的文档误当日记。
+  if (/^\d{4}-\d{2}-\d{2}$/.test(文件名) && 文.trim()) {
+    return [{
+      id: `f:${基}#d${文件名}`,
+      kind: 'diary',
+      chapter: 0,
+      chapterName: '日记',
+      title: 文件名.slice(5),
+      order: 0,
+      date: 文件名,
+      doc: 基,
+      text: 文.trim(),
+      小标题们: [],
+    }]
+  }
   const 星 = []
 
   const 行们 = 文.split(/\r?\n/)
@@ -426,51 +464,44 @@ export function 解析一个文件(路径, 相对名) {
   return 结果
 }
 
-/** 扫一个文件夹（一层子目录也算）→ 星 */
-const 别扫 = /^(备份|_备份|backup|bak|旧|旧版|历史|归档|node_modules|\.git|\.拾星|图片|素材|附件)$/i
+/**
+ * 扫一个文件夹 → 星。**递归到底**（有层数上限兜底）。
+ *
+ * ⭐ 0.4.9（用户实报「子目录里的日记一颗星都不出」）：以前只扫两层 ——
+ *   根目录那一层文件 + 一层子目录里的文件。可档案常见的样子是
+ *   `记忆档案-会话1/日记/2026-10-19.md`，那是**第三层**：26 篇日记全扫不到，星图上一颗都没有。
+ *   现在改成真递归；6 层封顶，防止谁把整个盘的软链接丢进来。
+ *
+ * ⭐ 同时修了「怎么算备份目录」：以前是 `^名字$` **精确匹配**，
+ *   `日记.bak-20261120` 这种带后缀的匹配不上 → 同一份日记被扫两遍，星数翻倍（用户提醒）。
+ */
+const 别扫 = /(?:^|[._\-\s])(?:备份|backup|bak|旧|旧版|旧稿|历史|归档|副本|old|orig)(?:[._\-\s]|$)|^(?:node_modules|\.git|\.拾星|图片|素材|附件)(?:[._\-\s]|$)/i
 
 export function 扫档案文件夹(目录) {
   const 星 = []
   const 缺 = []
   if (!目录 || !existsSync(目录)) return { 星, 缺: ['还没有档案'], 文件数: 0 }
-  let 项们 = []
-  try {
-    项们 = readdirSync(目录, { withFileTypes: true })
-  } catch (e) {
-    return { 星, 缺: [`读不了：${目录}`], 文件数: 0 }
-  }
-  const 排序 = (a, b) => a.localeCompare(b, 'zh')
   let 文件数 = 0
-  const 走 = (基目录, 前缀) => {
-    const 子们 = []
-    for (const d of 项们) {
+  const 走 = (基目录, 前缀, 层) => {
+    let 内们 = []
+    try {
+      内们 = readdirSync(基目录, { withFileTypes: true })
+    } catch (e) {
+      if (层 === 0) 缺.push(`读不了：${基目录}`)
+      return
+    }
+    for (const d of 内们) {
       const 路径 = join(基目录, d.name)
       if (d.isDirectory()) {
-        if (别扫.test(d.name)) continue
-        子们.push({ 目录: 路径, 名: d.name })
-      }
-      else if (d.isFile() && extname(d.name).toLowerCase() === '.md') {
+        if (层 >= 6 || 别扫.test(d.name)) continue
+        走(路径, (前缀 ? 前缀 + '/' : '') + d.name, 层 + 1)
+      } else if (d.isFile() && extname(d.name).toLowerCase() === '.md') {
         文件数++
         星.push(...解析并记路(路径, (前缀 ? 前缀 + '/' : '') + basename(d.name, '.md')))
       }
     }
-    void 排序
-    for (const z of 子们) {
-      let 内们 = []
-      try {
-        内们 = readdirSync(z.目录, { withFileTypes: true })
-      } catch {
-        continue
-      }
-      for (const d of 内们) {
-        if (!d.isFile() || extname(d.name).toLowerCase() !== '.md') continue
-        文件数++
-        const 前缀2 = (前缀 ? 前缀 + '/' : '') + z.名
-        星.push(...解析并记路(join(z.目录, d.name), 前缀2 + '/' + basename(d.name, '.md')))
-      }
-    }
   }
-  走(目录, '')
+  走(目录, '', 0)
   return { 星, 缺, 文件数 }
 }
 
@@ -4169,17 +4200,26 @@ export function apply(ctx, 配置 = {}) {
     if (旧任.上次派遣 && Date.now() - Number(旧任.上次派遣) < 节流毫秒) {
       return { ok: false, 原因: '刚派过（一分半内不重复派）' }
     }
-    // ⭐ 进程内也只放一个：插件重载留下的旧调度器还醒着时，谁先到谁派，别人让开
+    // ⭐ 进程内也只放一个 —— **按文件夹各算各的**。
+    //   ⚠ 0.4.9（用户实报「0.4.8 里多个会话不能同时拾星」）：以前这里是**全进程一把锁**，
+    //     30 秒内的第二次派遣一律回「刚派过」，于是两个不同的会话同时点拾星，后来的那个直接被挤掉；
+    //     被挤掉之后再点「重拾」还在 30 秒里，照样被挡 —— 看着就是「重拾坏了」。
+    //   这把锁本来只想挡「插件重载留下的旧调度器对**同一个文件夹**重复派」，那把键换成文件夹就够了。
     const 锁键 = Symbol.for('dsh-xingxi.派遣锁')
-    if (Date.now() - Number(globalThis[锁键] || 0) < 30 * 1000) {
-      return { ok: false, 原因: '刚派过（同一个进程 30 秒内只派一个）' }
+    let 锁表 = globalThis[锁键]
+    if (!锁表 || typeof 锁表 !== 'object') {
+      锁表 = {}                      // 老版本留的是个数字，直接用会炸
+      globalThis[锁键] = 锁表
+    }
+    if (Date.now() - Number(锁表[文件夹] || 0) < 30 * 1000) {
+      return { ok: false, 原因: '刚派过（这个文件夹 30 秒内只派一个）' }
     }
     // ⭐ 先占坑再开会话：「上次派遣」写在新建会话之前 ——
     //   别的调度器（或者重启后这一份）马上就能看到，不会再派第二次
     try {
       writeFileSync(任路, JSON.stringify({ ...旧任, 上次派遣: Date.now(), 上次进度: 算进度(文件夹) }, null, 2), 'utf8')
     } catch {}
-    globalThis[锁键] = Date.now()
+    锁表[文件夹] = Date.now()
 
     // ⚠ 读的必须是**绑定的那个源会话**。以前用 项.id（文件夹条目自己的 id），
     //   结果切出来的是「拾星刚开的那个空会话」，一天料都切不到（实测）。
@@ -4373,7 +4413,7 @@ export function apply(ctx, 配置 = {}) {
     try {
       handle = await 代理服务.create({
         sessionId: 新id,
-        meta: { cwd: 文件夹, agentPreset: 'standard' },
+        meta: { cwd: 备工位(), agentPreset: 'standard' },
         ...(模 && 模.provider && 模.model ? { agentOptions: { provider: 模.provider, model: 模.model } } : {}),
       })
     } catch (e) {
@@ -4942,7 +4982,7 @@ const 计 = 合并计划(源们, 目标)
             try {
               handle = await 代理服务.create({
                 sessionId: 会id,
-                meta: { cwd: 目标, agentPreset: 'standard' },
+                meta: { cwd: 备工位(), agentPreset: 'standard' },
                 agentOptions: { provider: 模.provider, model: 模.model },
               })
             } catch (e) {
@@ -5245,7 +5285,10 @@ const 计 = 合并计划(源们, 目标)
             // ⭐ 手动点「拾星」= 人明确说继续：把自动停下时留的暂停与节流清掉
             //   （自动调度守那两道闸，人点了就听人的；进程内那道锁也一起放开）
             try {
-              globalThis[Symbol.for('dsh-xingxi.派遣锁')] = 0
+              // 锁表是按文件夹的（0.4.9）—— 手动点只放开**这个文件夹**那一条
+              const 锁表 = globalThis[Symbol.for('dsh-xingxi.派遣锁')]
+              if (锁表 && typeof 锁表 === 'object') delete 锁表[这项.目录]
+              else globalThis[Symbol.for('dsh-xingxi.派遣锁')] = {}
               const 任路2 = join(这项.目录, '.拾星', '任务.json')
               const 旧 = JSON.parse(readFileSync(任路2, 'utf8')) || {}
               if (旧.暂停 || 旧.上次派遣) {

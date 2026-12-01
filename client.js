@@ -1068,18 +1068,18 @@ window.__ModuleLoader__.load({
             boxShadow: '0 8px 28px rgba(0,0,0,0.18)', backdropFilter: 'blur(12px)',
           },
         },
-          h('div', { style: { fontSize: 11, letterSpacing: 1.4, color: 'rgba(218,231,255,0.72)' } }, 'MEMORY UNIVERSE'),
+          h('div', { style: { fontSize: 12.5, letterSpacing: 1.4, color: 'rgba(218,231,255,0.72)' } }, 'MEMORY UNIVERSE'),
           h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 4 } },
-            h('span', { style: { fontSize: 19, fontWeight: 500, letterSpacing: 0.4, color: '#e4edff' } }, 图 && 图.统计 ? String(图.统计.星 || 0) : '0'),
-            h('span', { style: { fontSize: 11, color: 'rgba(205,220,247,0.48)' } }, '颗记忆星'),
+            h('span', { style: { fontSize: 20, fontWeight: 500, letterSpacing: 0.4, color: '#e4edff' } }, 图 && 图.统计 ? String(图.统计.星 || 0) : '0'),
+            h('span', { style: { fontSize: 12.5, color: 'rgba(205,220,247,0.48)' } }, '颗记忆星'),
             图 && 图.统计 && 图.统计.日
-              ? h('span', { style: { fontSize: 10.5, marginLeft: 5, color: 'rgba(176,201,238,0.38)' } }, '· ' + 图.统计.日 + ' 篇日记')
+              ? h('span', { style: { fontSize: 12.5, marginLeft: 5, color: 'rgba(176,201,238,0.38)' } }, '· ' + 图.统计.日 + ' 篇日记')
               : null),
           h('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: 9, paddingTop: 8, borderTop: '1px solid rgba(178,202,255,0.09)' } },
-            h('span', { style: { display: 'flex', alignItems: 'center', gap: 5, fontSize: 10, color: 'rgba(205,220,247,0.58)' } },
+            h('span', { style: { display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'rgba(205,220,247,0.58)' } },
               h('span', { style: { display: 'inline-flex', gap: 2, alignItems: 'center' } },
                 ['#4f9eff', '#26c7a4', '#9d70ff', '#ff8548', '#ef5b98', '#a9ce32'].map((色, i) => h('i', { key: i, style: { width: 5, height: 5, borderRadius: 9, background: 色, boxShadow: '0 0 5px ' + 透明(色, 0.38) } }))), '记忆'),
-            h('span', { style: { display: 'flex', alignItems: 'center', gap: 5, fontSize: 10, color: 'rgba(205,220,247,0.58)' } },
+            h('span', { style: { display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'rgba(205,220,247,0.58)' } },
               h('i', { style: { width: 6, height: 6, borderRadius: 9, background: '#35d0a1', boxShadow: '0 0 7px rgba(53,208,161,0.48)' } }), '日记'))),
         h('div', {
           style: {
@@ -1087,7 +1087,7 @@ window.__ModuleLoader__.load({
             maxWidth: 'calc(100% - 36px)', boxSizing: 'border-box',
             padding: '9px 10px', borderRadius: 10,
             background: 'rgba(12,19,34,0.5)', border: '1px solid rgba(178,202,255,0.09)',
-            color: 'rgba(197,215,246,0.56)', fontSize: 10.5, letterSpacing: 0.2,
+            color: 'rgba(197,215,246,0.56)', fontSize: 12.5, letterSpacing: 0.2,
             backdropFilter: 'blur(10px)', boxShadow: '0 8px 22px rgba(0,0,0,0.15)',
           },
         },
@@ -1100,22 +1100,22 @@ window.__ModuleLoader__.load({
                 height: 24, padding: '0 8px', display: 'inline-flex', alignItems: 'center', gap: 5,
                 borderRadius: 7, border: '1px solid ' + (连线开 ? 'rgba(126,208,193,0.24)' : 'rgba(178,202,255,0.12)'),
                 background: 连线开 ? 'rgba(55,165,143,0.13)' : 'rgba(154,181,232,0.055)',
-                color: 连线开 ? 'rgba(164,231,214,0.9)' : 'rgba(196,211,239,0.58)', fontSize: 10, cursor: 'pointer',
+                color: 连线开 ? 'rgba(164,231,214,0.9)' : 'rgba(196,211,239,0.58)', fontSize: 12, cursor: 'pointer',
               },
             },
               h('i', { style: { width: 5, height: 5, borderRadius: 99, background: 连线开 ? '#70d9bc' : 'rgba(173,190,220,0.38)', boxShadow: 连线开 ? '0 0 7px rgba(112,217,188,0.5)' : 'none' } }),
               连线开 ? '连线开' : '连线关'),
             h('button', {
               type: 'button', title: '缩小', 'aria-label': '缩小星图', onClick: () => 手动缩放(0.82),
-              style: { width: 25, height: 24, borderRadius: 7, border: '1px solid rgba(178,202,255,0.12)', background: 'rgba(154,181,232,0.08)', color: 'rgba(224,235,255,0.7)', fontSize: 15, lineHeight: 1, cursor: 'pointer' },
+              style: { width: 25, height: 24, borderRadius: 7, border: '1px solid rgba(178,202,255,0.12)', background: 'rgba(154,181,232,0.08)', color: 'rgba(224,235,255,0.7)', fontSize: 16, lineHeight: 1, cursor: 'pointer' },
             }, '−'),
             h('button', {
               type: 'button', title: '放大', 'aria-label': '放大星图', onClick: () => 手动缩放(1.22),
-              style: { width: 25, height: 24, borderRadius: 7, border: '1px solid rgba(178,202,255,0.12)', background: 'rgba(154,181,232,0.08)', color: 'rgba(224,235,255,0.7)', fontSize: 15, lineHeight: 1, cursor: 'pointer' },
+              style: { width: 25, height: 24, borderRadius: 7, border: '1px solid rgba(178,202,255,0.12)', background: 'rgba(154,181,232,0.08)', color: 'rgba(224,235,255,0.7)', fontSize: 16, lineHeight: 1, cursor: 'pointer' },
             }, '+'),
             h('button', {
               type: 'button', title: '恢复初始视角', 'aria-label': '重置星图视角', onClick: 重置视图,
-              style: { height: 24, padding: '0 8px', borderRadius: 7, border: '1px solid rgba(178,202,255,0.12)', background: 'rgba(154,181,232,0.08)', color: 'rgba(224,235,255,0.62)', fontSize: 10, cursor: 'pointer' },
+              style: { height: 24, padding: '0 8px', borderRadius: 7, border: '1px solid rgba(178,202,255,0.12)', background: 'rgba(154,181,232,0.08)', color: 'rgba(224,235,255,0.62)', fontSize: 12, cursor: 'pointer' },
             }, '重置'))),
         // 搜索与时间控制并排，使用同一高度和同一浮层样式。
         h('div', { style: {
@@ -1133,7 +1133,7 @@ window.__ModuleLoader__.load({
             boxShadow: '0 10px 30px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.035)',
           },
         },
-          h('span', { style: { fontSize: 12, opacity: 0.4 } }, '⌕'),
+          h('span', { style: { fontSize: 13.5, opacity: 0.4 } }, '⌕'),
           h('input', {
             value: 搜,
             placeholder: '搜关键词…',
@@ -1143,12 +1143,12 @@ window.__ModuleLoader__.load({
               搜ref.current = e.target.value
             },
             style: {
-              flex: 1, minWidth: 0, width: 0, fontSize: 12, fontFamily: 'inherit', color: '#e2ebff',
+              flex: 1, minWidth: 0, width: 0, fontSize: 13.5, fontFamily: 'inherit', color: '#e2ebff',
               background: 'transparent', border: 'none', outline: 'none',
             },
           }),
           搜
-            ? h('span', { style: { minWidth: 32, textAlign: 'right', fontSize: 10, color: 搜命中数 ? 'rgba(147,220,195,0.78)' : 'rgba(255,162,143,0.82)' } },
+            ? h('span', { style: { minWidth: 32, textAlign: 'right', fontSize: 12, color: 搜命中数 ? 'rgba(147,220,195,0.78)' : 'rgba(255,162,143,0.82)' } },
                 搜命中数 + ' 条')
             : null,
           搜
@@ -1179,7 +1179,7 @@ window.__ModuleLoader__.load({
                     width: 21, height: 20, flex: 'none', borderRadius: 6,
                     border: '1px solid rgba(224,197,137,0.14)',
                     background: 'linear-gradient(135deg, rgba(209,165,89,0.11), rgba(150,113,181,0.08))',
-                    color: '#f0d8a3', cursor: 'pointer', fontSize: 9,
+                    color: '#f0d8a3', cursor: 'pointer', fontSize: 11,
                     boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.035)',
                   },
                 }, 播放 ? 'Ⅱ' : '▶'),
@@ -1193,12 +1193,12 @@ window.__ModuleLoader__.load({
                   'aria-valuetext': 年轮状态 || '显示全部记忆',
                   style: { flex: 1, minWidth: 0, height: 13, accentColor: '#d7b975', cursor: 'pointer' },
                 }),
-                年轮状态 ? h('span', { style: { flex: 'none', minWidth: 52, textAlign: 'center', fontSize: 8.5, color: 'rgba(225,207,164,0.72)', whiteSpace: 'nowrap' } }, 年轮状态) : null,
+                年轮状态 ? h('span', { style: { flex: 'none', minWidth: 52, textAlign: 'center', fontSize: 10, color: 'rgba(225,207,164,0.72)', whiteSpace: 'nowrap' } }, 年轮状态) : null,
                 h('button', {
                   type: 'button', onClick: 全量视图, title: '显示全部', 'aria-label': '显示全部星点',
-                  style: { width: 22, height: 22, flex: 'none', display: 'grid', placeItems: 'center', borderRadius: 6, border: '1px solid rgba(163,190,244,0.1)', background: 'rgba(154,181,232,0.045)', color: 'rgba(206,221,245,0.62)', cursor: 'pointer', fontSize: 13, lineHeight: 1 },
+                  style: { width: 22, height: 22, flex: 'none', display: 'grid', placeItems: 'center', borderRadius: 6, border: '1px solid rgba(163,190,244,0.1)', background: 'rgba(154,181,232,0.045)', color: 'rgba(206,221,245,0.62)', cursor: 'pointer', fontSize: 14.5, lineHeight: 1 },
                 }, '↺')),
-                h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: 8, lineHeight: '10px', color: 'rgba(183,201,232,0.34)' } },
+                h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: 9.5, lineHeight: '10px', color: 'rgba(183,201,232,0.34)' } },
                   h('span', null, 时间资料.有真实日期 ? 时间资料.最早日 : '0%'),
                   h('span', null, 时间资料.有真实日期 ? 时间资料.最晚日 : '100%'))))
           : null))
@@ -1220,28 +1220,28 @@ window.__ModuleLoader__.load({
         h('div', { style: { flex: 'none', padding: '16px 20px 12px', borderBottom: '1px solid rgba(160,185,235,0.08)', background: 'linear-gradient(180deg, rgba(14,21,37,0.7), rgba(8,13,24,0.34))' } },
           h('div', { style: { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 11 } },
             h('div', { style: { flex: 1, minWidth: 0 } },
-              h('div', { style: { fontSize: 15, fontWeight: 600, letterSpacing: 0.2, color: '#e7efff' } }, 日记页 ? '星历' : '星册'),
-              h('div', { style: { fontSize: 10.5, marginTop: 3, color: 'rgba(192,209,239,0.4)' } }, 日记页 ? '按时间收下的每一天' : '整理好的记忆分支')),
-            h('span', { style: { flex: 'none', padding: '4px 8px', borderRadius: 99, fontSize: 10, color: 'rgba(193,213,248,0.58)', background: 'rgba(136,166,225,0.08)', border: '1px solid rgba(158,185,239,0.1)' } },
+              h('div', { style: { fontSize: 16, fontWeight: 600, letterSpacing: 0.2, color: '#e7efff' } }, 日记页 ? '星历' : '星册'),
+              h('div', { style: { fontSize: 12.5, marginTop: 3, color: 'rgba(192,209,239,0.4)' } }, 日记页 ? '按时间收下的每一天' : '整理好的记忆分支')),
+            h('span', { style: { flex: 'none', padding: '4px 8px', borderRadius: 99, fontSize: 12, color: 'rgba(193,213,248,0.58)', background: 'rgba(136,166,225,0.08)', border: '1px solid rgba(158,185,239,0.1)' } },
               查 ? `${结果.length} / ${星们.length} 条` : `${星们.length} 条`)),
           h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 10, border: '1px solid rgba(157,185,240,0.13)', background: 'rgba(10,16,29,0.62)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.025)' } },
-            h('span', { style: { color: 'rgba(178,203,244,0.55)', fontSize: 14, lineHeight: 1 } }, '⌕'),
+            h('span', { style: { color: 'rgba(178,203,244,0.55)', fontSize: 14.5, lineHeight: 1 } }, '⌕'),
             h('input', {
               type: 'search', value: 词, 'aria-label': 日记页 ? '搜索星历' : '搜索星册',
               placeholder: 日记页 ? '搜日期、标题或日记内容…' : '搜标题、章节或记忆内容…',
               spellCheck: false, onChange: (e) => 设词(e.target.value),
-              style: { flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', color: '#e0eaff', fontSize: 11.5, fontFamily: 'inherit' },
+              style: { flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', color: '#e0eaff', fontSize: 13, fontFamily: 'inherit' },
             }),
             词 ? h('button', {
               type: 'button', onClick: () => 设词(''), title: '清除搜索',
-              style: { border: 'none', background: 'transparent', color: 'rgba(196,213,242,0.55)', cursor: 'pointer', fontSize: 13, padding: '0 2px' },
+              style: { border: 'none', background: 'transparent', color: 'rgba(196,213,242,0.55)', cursor: 'pointer', fontSize: 14.5, padding: '0 2px' },
             }, '×') : null)),
         h('div', { style: { flex: 1, minHeight: 0, overflowY: 'auto', padding: '12px 20px 22px' } },
           !星们.length
-            ? h('div', { style: { padding: '52px 20px', textAlign: 'center', color: 'rgba(204,218,244,0.42)', fontSize: 12, lineHeight: 1.8 } }, 空话)
+            ? h('div', { style: { padding: '52px 20px', textAlign: 'center', color: 'rgba(204,218,244,0.42)', fontSize: 13.5, lineHeight: 1.8 } }, 空话)
             : !结果.length
-              ? h('div', { style: { padding: '48px 20px', textAlign: 'center', color: 'rgba(204,218,244,0.42)', fontSize: 12, lineHeight: 1.8 } },
-                  h('div', { style: { fontSize: 22, marginBottom: 8, opacity: 0.5 } }, '⌕'), '没有找到匹配的', 日记页 ? '日记' : '记忆', '，试试别的关键词。')
+              ? h('div', { style: { padding: '48px 20px', textAlign: 'center', color: 'rgba(204,218,244,0.42)', fontSize: 13.5, lineHeight: 1.8 } },
+                  h('div', { style: { fontSize: 23, marginBottom: 8, opacity: 0.5 } }, '⌕'), '没有找到匹配的', 日记页 ? '日记' : '记忆', '，试试别的关键词')
               : 结果.map((s) => {
                   const 色 = 星色(s)
                   const 副标 = s.kind === 'diary'
@@ -1261,9 +1261,9 @@ window.__ModuleLoader__.load({
                   },
                     h('i', { style: { position: 'absolute', left: 0, top: 9, bottom: 9, width: 2, borderRadius: 4, background: 色, opacity: 选中 === s.id ? 0.92 : 0.48, boxShadow: `0 0 9px ${透明(色, 0.42)}` } }),
                     h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
-                      h('span', { style: { fontSize: 12.5, fontWeight: 600, flex: 1, minWidth: 0, color: 'rgba(232,239,255,0.92)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, s.title || '（没有标题）'),
-                      h('span', { style: { flex: 'none', fontSize: 9.5, color: 透明(色, 0.9), padding: '2px 6px', borderRadius: 99, background: 透明(色, 0.09), border: '1px solid ' + 透明(色, 0.12) } }, 副标)),
-                    h('div', { style: { fontSize: 11.2, color: 'rgba(197,212,240,0.5)', marginTop: 6, lineHeight: 1.65 } },
+                      h('span', { style: { fontSize: 14, fontWeight: 600, flex: 1, minWidth: 0, color: 'rgba(232,239,255,0.92)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, s.title || '（没有标题）'),
+                      h('span', { style: { flex: 'none', fontSize: 11.5, color: 透明(色, 0.9), padding: '2px 6px', borderRadius: 99, background: 透明(色, 0.09), border: '1px solid ' + 透明(色, 0.12) } }, 副标)),
+                    h('div', { style: { fontSize: 12.5, color: 'rgba(197,212,240,0.5)', marginTop: 6, lineHeight: 1.65 } },
                       (s.text || '').replace(/[*#>`]/g, '').replace(/\s+/g, ' ').slice(0, 100) || '（空）'),
                   )
                 })))
@@ -1376,11 +1376,11 @@ window.__ModuleLoader__.load({
         h('div', { style: 卡片 },
           h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
             h('i', { style: { width: 3, height: 14, borderRadius: 4, background: 'linear-gradient(180deg, #81b7ff, #a787ef)', boxShadow: '0 0 10px rgba(129,183,255,0.26)' } }),
-            h('div', { style: { fontSize: 12.5, fontWeight: 600, letterSpacing: 0.3, color: 'rgba(230,239,255,0.9)' } }, 标题)),
-          h('div', { style: { fontSize: 11, color: 'rgba(190,207,237,0.46)', marginTop: 5, marginBottom: 12, lineHeight: 1.65, paddingLeft: 11 } }, 副),
+            h('div', { style: { fontSize: 14, fontWeight: 600, letterSpacing: 0.3, color: 'rgba(230,239,255,0.9)' } }, 标题)),
+          h('div', { style: { fontSize: 12.5, color: 'rgba(190,207,237,0.46)', marginTop: 5, marginBottom: 12, lineHeight: 1.65, paddingLeft: 11 } }, 副),
           内容们)
 
-      const 下拉 = { fontSize: 11.5, padding: '6px 10px', borderRadius: 8, fontFamily: 'inherit',
+      const 下拉 = { fontSize: 13, padding: '6px 10px', borderRadius: 8, fontFamily: 'inherit',
         background: 'linear-gradient(135deg, rgba(22,32,54,0.96), rgba(14,22,39,0.96))', color: '#dbe6ff', border: '1px solid rgba(153,181,232,0.19)',
         colorScheme: 'dark', outline: 'none', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.035)' }   // ⭐ 不加这句，系统弹出的列表是白底，字看不清
       const 选项 = { background: '#101a2e', color: '#dbe6ff' }
@@ -1447,7 +1447,7 @@ window.__ModuleLoader__.load({
             borderRadius: 999, border: '1px solid ' + (开着 ? 'rgba(91,213,180,0.3)' : 'rgba(158,181,224,0.16)'),
             background: 开着 ? 'linear-gradient(110deg, rgba(45,164,135,0.2), rgba(52,116,132,0.14))' : 'rgba(143,160,190,0.075)',
             color: 开着 ? '#a7ead7' : 'rgba(196,209,232,0.56)',
-            fontSize: 10, letterSpacing: 0.2, cursor: 'pointer', fontFamily: 'inherit',
+            fontSize: 12, letterSpacing: 0.2, cursor: 'pointer', fontFamily: 'inherit',
             boxShadow: 开着 ? 'inset 0 1px 0 rgba(255,255,255,0.05), 0 0 14px rgba(62,180,152,0.08)' : 'none',
             transition: 'all .18s ease',
           },
@@ -1460,10 +1460,10 @@ window.__ModuleLoader__.load({
           } },
             h('i', { style: { width: 9, height: 9, borderRadius: 99, background: 开着 ? '#d8fff1' : '#c2ccdd', boxShadow: 开着 ? '0 0 8px rgba(171,255,224,0.52)' : '0 1px 3px rgba(0,0,0,0.25)' } })),
           开着 ? '开' : '关')
-      const 小字 = { fontSize: 10.5, lineHeight: 1.75, color: 'rgba(187,205,235,0.4)' }
+      const 小字 = { fontSize: 12.5, lineHeight: 1.75, color: 'rgba(187,205,235,0.4)' }
       // 两套提示词共用同一个输入框样式（现在只有「日记提示词」一个框在用）
       const 提示词框 = {
-        width: '100%', boxSizing: 'border-box', fontSize: 11.5, lineHeight: 1.75,
+        width: '100%', boxSizing: 'border-box', fontSize: 13, lineHeight: 1.75,
         padding: '8px 10px', borderRadius: 8, resize: 'vertical', height: 168,
         background: 'rgba(8,13,24,0.5)', color: '#e0eaff',
         border: '1px solid rgba(157,185,240,0.12)', outline: 'none', fontFamily: 'inherit',
@@ -1541,16 +1541,16 @@ window.__ModuleLoader__.load({
         h('div', { style: { height: 1, background: 'rgba(160,185,235,0.09)', margin: '10px 0 0' } }),
         h('div', { style: { paddingTop: 11 } },
           h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 } },
-            h('span', { style: { fontSize: 11, opacity: 0.55, flex: 'none' } }, '日记提示词'),
+            h('span', { style: { fontSize: 12.5, opacity: 0.55, flex: 'none' } }, '日记提示词'),
             提示词存着
-              ? h('span', { style: { fontSize: 10, opacity: 0.4, flex: 'none' } }, '保存中…')
+              ? h('span', { style: { fontSize: 12, opacity: 0.4, flex: 'none' } }, '保存中…')
               : 提示词存好了
-                ? h('span', { style: { fontSize: 10, flex: 'none', color: 'rgba(150,220,170,0.9)' } }, '已保存')
+                ? h('span', { style: { fontSize: 12, flex: 'none', color: 'rgba(150,220,170,0.9)' } }, '已保存')
                 : null,
             h('span', { style: { flex: 1 } }),
             h('button', {
               onClick: () => { 设日记提示词(默认提示词); 存日记提示词(默认提示词) },
-              style: { ...小按钮, padding: '2px 9px', fontSize: 10, flex: 'none' },
+              style: { ...小按钮, padding: '2px 9px', fontSize: 12, flex: 'none' },
             }, '用默认'),
           ),
           h('textarea', {
@@ -1561,32 +1561,32 @@ window.__ModuleLoader__.load({
             onBlur: (e) => 存日记提示词(e.target.value),
             style: 提示词框,
           }),
-          h('div', { style: { fontSize: 10, opacity: 0.3, marginTop: 5, lineHeight: 1.7 } },
-            '这是「让她自己写」时发给它的话。{日记} {记忆卡} {日期} 会自动换成实际路径。',
+          h('div', { style: { fontSize: 12, opacity: 0.3, marginTop: 5, lineHeight: 1.7 } },
+            '这是「让她自己写」时发给它的话。{日记} {记忆卡} {日期} 会自动换成实际路径',
             h('br'),
-            '凭记忆写，不给原始对话；星汐另开会话那套不用改，一直用内置的。'),
+            '凭记忆写，不给原始对话；星汐另开会话那套不用改，一直用内置的'),
         ),
         // 分隔线只留一条，说明放卡片最下面
         h('div', { style: { height: 1, background: 'rgba(160,185,235,0.09)', margin: '12px 0 11px' } }),
         h('div', { style: { ...小字, paddingTop: 0 } },
-          '让会话自己拾星：到点提醒这个会话，它自己写记忆卡和日记。',
+          '让会话自己拾星：到点提醒这个会话，它自己写记忆卡和日记',
           h('br'),
-          '让星汐拾星：星汐另开一个会话，把记忆卡和日记一起写。',
+          '让星汐拾星：星汐另开一个会话，把记忆卡和日记一起写',
           h('br'),
-          '两条都守着同一条规矩：**当天已经有真日记的，只补记忆卡、不重写日记**（你自己写好的不会被盖掉）。',
+          '两条都守着同一条规矩：当天已经有真日记的，只补记忆卡、不重写日记（你自己写好的不会被盖掉）',
           h('br'),
           '触发时间按你设的那一档算（默认 23:00），从「上次整理到」的下一天开始往后补；',
           h('br'),
-          '万一当天拾早了（后半天的内容没进去），用下面那个「重拾某一天」重跑那一天就行。'),
+          '万一当天拾早了（后半天的内容没进去），用下面那个「重拾某一天」重跑那一天就行'),
       ])
 
 
       const 模型行 = h('div', { style: { ...行式, borderTop: 'none', paddingTop: 2 } },
         h('span', { style: 标式 }, '模型'),
         !模
-          ? h('span', { style: { fontSize: 12, opacity: 0.4 } }, '正在读…')
+          ? h('span', { style: { fontSize: 13.5, opacity: 0.4 } }, '正在读…')
           : 模.错
-            ? h('span', { style: { fontSize: 12, color: '#ff9b8a' } }, 模.错)
+            ? h('span', { style: { fontSize: 13.5, color: '#ff9b8a' } }, 模.错)
             : h('span', { style: { display: 'flex', gap: 6, flex: 1 } },
                 h('select', {
                   value: 选中 ? 选中.provider : '',
@@ -1603,7 +1603,7 @@ window.__ModuleLoader__.load({
                   style: 下拉,
                 }, ((当前家 && 当前家.models) || []).map((m) => h('option', { key: m.id, value: m.id, style: 选项 }, m.name))),
               ),
-        模 && 模.选中的 ? null : h('span', { style: { fontSize: 10.5, opacity: 0.3, flex: 'none' } }, '还没选，用默认'),
+        模 && 模.选中的 ? null : h('span', { style: { fontSize: 12.5, opacity: 0.3, flex: 'none' } }, '还没选，用默认'),
       )
 
       const [跑, 设跑] = useState(null)
@@ -1817,7 +1817,7 @@ window.__ModuleLoader__.load({
                       placeholder: '例如 D:\\记忆档案',
                       spellCheck: false,
                       style: {
-                        flex: 1, minWidth: 0, fontSize: 12, fontFamily: 'inherit',
+                        flex: 1, minWidth: 0, fontSize: 13.5, fontFamily: 'inherit',
                         padding: '5px 9px', borderRadius: 6, color: '#dbe6ff',
                         background: 'rgba(20,30,52,0.95)', border: '1px solid rgba(140,170,230,0.28)',
                         outline: 'none',
@@ -1850,7 +1850,7 @@ window.__ModuleLoader__.load({
                 onClick: 开始补,
                 disabled: 补着 || !(会话 && 会话.id),
                 style: {
-                  ...小按钮, padding: '7px 14px', fontSize: 11.5,
+                  ...小按钮, padding: '7px 14px', fontSize: 13,
                   ...(补着 || !(会话 && 会话.id) ? { opacity: 0.4, cursor: 'not-allowed' } : {}),
                 },
               }, 补着 ? '补着…' : '补星'),
@@ -1858,39 +1858,39 @@ window.__ModuleLoader__.load({
                 onClick: 停止,
                 disabled: 停着 || !(会话 && 会话.id),
                 style: {
-                  ...小按钮, padding: '7px 14px', fontSize: 11.5,
+                  ...小按钮, padding: '7px 14px', fontSize: 13,
                   color: 'rgba(255,206,206,0.86)', borderColor: 'rgba(226,150,150,0.3)',
                   ...(停着 || !(会话 && 会话.id) ? { opacity: 0.4, cursor: 'not-allowed' } : {}),
                 },
               }, 停着 ? '停着…' : '停止'),
-              h('span', { style: { fontSize: 11, opacity: 0.35, lineHeight: 1.6 } },
+              h('span', { style: { fontSize: 12.5, opacity: 0.35, lineHeight: 1.6 } },
                 跑着 ? '在切料、开新会话' : 会话 && !会话.有 ? '还没有档案，拾完就有了' : '会新开一个会话，让它一天一天往下做')),
             // ⭐ 0.4.6：一次做几天（1~7）—— 天数越多开的会话越少，但太多了它会漏着写
             h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 } },
-              h('span', { style: { fontSize: 11, opacity: 0.5, flex: 'none' } }, '一次做几天'),
+              h('span', { style: { fontSize: 12.5, opacity: 0.5, flex: 'none' } }, '一次做几天'),
               h('select', {
                 value: 批天数,
                 onChange: (e) => 改批天数(Number(e.target.value)),
                 style: {
-                  fontSize: 11.5, padding: '5px 8px', borderRadius: 7,
+                  fontSize: 13, padding: '5px 8px', borderRadius: 7,
                   background: 'rgba(8,13,24,0.6)', color: '#e0eaff',
                   border: '1px solid rgba(157,185,240,0.18)', outline: 'none', fontFamily: 'inherit',
                 },
               }, [1, 2, 3, 4, 5, 6, 7].map((n) => h('option', { key: n, value: n }, n + ' 天'))),
-              h('span', { style: { fontSize: 10.5, opacity: 0.32, lineHeight: 1.6, flex: 1 } },
+              h('span', { style: { fontSize: 12.5, opacity: 0.32, lineHeight: 1.6, flex: 1 } },
                 批天数 >= 6 ? '越多越省会话，但超过 5 天它容易挑着写、漏掉几天' : '一天一个会话开得太多了；天数越多，开的会话越少'),
             ),
             // ⭐ 0.4.6：从「重拾某一天」扩成「重拾一段」——
             //   先拾了新会话、水位推到最新之后，旧的窗口就永远补不进来（老大实报）。
             h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 } },
-              h('span', { style: { fontSize: 11, opacity: 0.5, flex: 'none' } }, '重拾'),
+              h('span', { style: { fontSize: 12.5, opacity: 0.5, flex: 'none' } }, '重拾'),
               h('input', {
                 value: 重拾日,
                 placeholder: '2026-11-21  或  2026-11-10~2026-11-12',
                 spellCheck: false,
                 onChange: (e) => 设重拾日(e.target.value),
                 style: {
-                  width: 218, fontSize: 11.5, padding: '5px 8px', borderRadius: 7,
+                  width: 218, fontSize: 13, padding: '5px 8px', borderRadius: 7,
                   background: 'rgba(8,13,24,0.6)', color: '#e0eaff',
                   border: '1px solid rgba(157,185,240,0.18)', outline: 'none', fontFamily: 'inherit',
                 },
@@ -1899,20 +1899,20 @@ window.__ModuleLoader__.load({
                 onClick: 重拾,
                 disabled: 重拾着 || !(会话 && 会话.id),
                 style: {
-                  ...小按钮, padding: '5px 12px', fontSize: 11.5,
+                  ...小按钮, padding: '5px 12px', fontSize: 13,
                   ...(重拾着 || !(会话 && 会话.id) ? { opacity: 0.4, cursor: 'not-allowed' } : {}),
                 },
               }, 重拾着 ? '重派中…' : '重拾'),
-              h('span', { style: { fontSize: 10.5, opacity: 0.32, lineHeight: 1.6 } },
+              h('span', { style: { fontSize: 12.5, opacity: 0.32, lineHeight: 1.6 } },
                 '账本和料会自动退回去，不用手改 json'),
             ),
             重拾结果
-              ? h('div', { style: { marginTop: 8, fontSize: 11.5, lineHeight: 1.8, color: 重拾结果.ok ? 'rgba(158,208,255,0.9)' : '#ff9b8a' } },
+              ? h('div', { style: { marginTop: 8, fontSize: 13, lineHeight: 1.8, color: 重拾结果.ok ? 'rgba(158,208,255,0.9)' : '#ff9b8a' } },
                   重拾结果.ok ? 重拾结果.说 : String(重拾结果.原因 || '没重拾成'))
               : null,
             // ⭐ 0.4.6：合并档案 —— 换过文件夹、各自整理过，最后想合成一份
             h('div', { style: { display: 'flex', alignItems: 'flex-start', gap: 8, marginTop: 12 } },
-              h('span', { style: { fontSize: 11, opacity: 0.5, flex: 'none', paddingTop: 6 } }, '合并档案'),
+              h('span', { style: { fontSize: 12.5, opacity: 0.5, flex: 'none', paddingTop: 6 } }, '合并档案'),
               h('textarea', {
                 value: 合并源,
                 placeholder: '一份档案一行，至少两行\nD:\\...\\档案A\nD:\\...\\档案B',
@@ -1920,7 +1920,7 @@ window.__ModuleLoader__.load({
                 spellCheck: false,
                 onChange: (e) => 设合并源(e.target.value),
                 style: {
-                  flex: 1, minWidth: 0, fontSize: 11.5, padding: '5px 8px', borderRadius: 7, resize: 'vertical',
+                  flex: 1, minWidth: 0, fontSize: 13, padding: '5px 8px', borderRadius: 7, resize: 'vertical',
                   background: 'rgba(8,13,24,0.6)', color: '#e0eaff',
                   border: '1px solid rgba(157,185,240,0.18)', outline: 'none', fontFamily: 'inherit',
                 },
@@ -1928,24 +1928,24 @@ window.__ModuleLoader__.load({
               h('button', {
                 onClick: 合并,
                 disabled: 合并着,
-                style: { ...小按钮, padding: '5px 12px', fontSize: 11.5, flex: 'none', ...(合并着 ? { opacity: 0.4, cursor: 'not-allowed' } : {}) },
+                style: { ...小按钮, padding: '5px 12px', fontSize: 13, flex: 'none', ...(合并着 ? { opacity: 0.4, cursor: 'not-allowed' } : {}) },
               }, 合并着 ? '合并中…' : '合并'),
             ),
-            h('div', { style: { fontSize: 10.5, opacity: 0.32, lineHeight: 1.6, marginTop: 4, marginLeft: 48 } },
-              '只出现一天的日记直接抄过去；同一天有好几份的、还有记忆卡，交给一个会话去合。原档案一个字节都不动。'),
+            h('div', { style: { fontSize: 12.5, opacity: 0.32, lineHeight: 1.6, marginTop: 4, marginLeft: 48 } },
+              '只出现一天的日记直接抄过去；同一天有好几份的、还有记忆卡，交给一个会话去合'),
             合并结果
-              ? h('div', { style: { marginTop: 6, fontSize: 11.5, lineHeight: 1.8, color: 合并结果.ok ? 'rgba(158,208,255,0.9)' : '#ff9b8a' } },
+              ? h('div', { style: { marginTop: 6, fontSize: 13, lineHeight: 1.8, color: 合并结果.ok ? 'rgba(158,208,255,0.9)' : '#ff9b8a' } },
                   合并结果.ok ? 合并结果.说 : String(合并结果.原因 || '没合成'))
               : null,
             合并记录.length
               ? h('div', { style: { marginTop: 6, marginLeft: 48 } },
-                  h('div', { style: { fontSize: 10.5, opacity: 0.4, marginBottom: 3 } }, '最近的合并（关掉面板也还在）'),
+                  h('div', { style: { fontSize: 12.5, opacity: 0.4, marginBottom: 3 } }, '最近的合并（关掉面板也还在）'),
                   合并记录.slice(0, 3).map((r, i) =>
                     h('div', {
                       key: i,
                       style: {
                         display: 'flex', alignItems: 'center', gap: 8,
-                        fontSize: 11, lineHeight: 1.75, opacity: r.现状 && r.现状.齐了 ? 0.95 : 0.7,
+                        fontSize: 12.5, lineHeight: 1.75, opacity: r.现状 && r.现状.齐了 ? 0.95 : 0.7,
                         color: r.现状 && r.现状.齐了 ? 'rgba(158,232,180,0.95)' : r.原因 ? '#ff9b8a' : undefined,
                       },
                     },
@@ -1961,7 +1961,7 @@ window.__ModuleLoader__.load({
                         disabled: Boolean(取消着),
                         title: '停掉这个合并会话，并删掉这条记录（目标文件夹不动）',
                         style: {
-                          ...小按钮, padding: '2px 9px', fontSize: 10.5, flex: 'none',
+                          ...小按钮, padding: '2px 9px', fontSize: 12.5, flex: 'none',
                           ...(取消着 ? { opacity: 0.4, cursor: 'not-allowed' } : {}),
                         },
                       }, 取消着 === r.目标 ? '停…' : '取消')
@@ -1970,28 +1970,28 @@ window.__ModuleLoader__.load({
                 )
               : null,
             补
-              ? h('div', { style: { marginTop: 10, fontSize: 11.5, lineHeight: 1.8, color: 补.ok ? 'rgba(158,208,255,0.9)' : '#ff9b8a' } },
+              ? h('div', { style: { marginTop: 10, fontSize: 13, lineHeight: 1.8, color: 补.ok ? 'rgba(158,208,255,0.9)' : '#ff9b8a' } },
                   补.ok
                     ? 补.补 && 补.补.天数
-                      ? '补上了：' + 补.补.最早 + (补.补.最晚 && 补.补.最晚 !== 补.补.最早 ? ' ~ ' + 补.补.最晚 : '') + '，新会话已经领到活儿。'
+                      ? '补上了：' + 补.补.最早 + (补.补.最晚 && 补.补.最晚 !== 补.补.最早 ? ' ~ ' + 补.补.最晚 : '') + '，新会话已经领到活儿'
                       : String((补.补 && 补.补.原因) || '没有新内容')
                     : String(补.原因 || '没补成'))
               : null,
             跑 && 跑 !== '跑'
-              ? h('div', { style: { marginTop: 12, fontSize: 11.5, lineHeight: 1.8, color: 跑.ok ? 'rgba(158,208,255,0.9)' : '#ff9b8a' } },
+              ? h('div', { style: { marginTop: 12, fontSize: 13, lineHeight: 1.8, color: 跑.ok ? 'rgba(158,208,255,0.9)' : '#ff9b8a' } },
                   跑.ok
-                    ? `开好了：切了 ${跑.天数} 天（${跑.最早} ~ ${跑.最晚}），新会话已经领到活儿。`
+                    ? `开好了：切了 ${跑.天数} 天（${跑.最早} ~ ${跑.最晚}），新会话已经领到活儿`
                     : String(跑.原因 || '没跑成'))
               : null,
           ]),
           卡('备份', '整章替换记忆卡之前会自动存一份；点「恢复」用旧的那份盖回来', [
             h('div', { style: { display: 'flex', gap: 10, alignItems: 'center' } },
               h('button', { style: { ...小按钮, padding: '6px 12px' }, onClick: 读备份 }, '看备份'),
-              h('span', { style: { fontSize: 11, opacity: 0.4 } }, '只有在替换过记忆卡之后才会有')),
+              h('span', { style: { fontSize: 12.5, opacity: 0.4 } }, '只有在替换过记忆卡之后才会有')),
             (备份们 || []).length
               ? h('div', { style: { marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 } },
                   (备份们 || []).slice(0, 12).map((b) =>
-                    h('div', { key: b.备份, style: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 11.5 } },
+                    h('div', { key: b.备份, style: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 } },
                       h('span', { style: { flex: 'none', opacity: 0.45 } }, (b.目录 ? b.目录 + '/' : '') + b.原文件),
                       h('span', { style: { flex: 1, opacity: 0.35 } }, String(b.时间).slice(0, 19) + ' · ' + Math.round(b.大小 / 1024) + 'KB'),
                       h('button', { style: { ...小按钮, padding: '3px 10px' }, onClick: () => 恢复备份(b.备份) }, '恢复')))
@@ -2178,7 +2178,7 @@ window.__ModuleLoader__.load({
       return h('div', { style: 外层 },
         // 顶栏
         h('div', { style: 顶栏 },
-          h('span', { style: { fontSize: 15, fontWeight: 600, letterSpacing: 1, marginRight: 18 } }, '星汐'),
+          h('span', { style: { fontSize: 16, fontWeight: 600, letterSpacing: 1, marginRight: 18 } }, '星汐'),
           [['图', '星图'], ['档案', '星册'], ['日记', '星历'], ['坊', '星坊']].map(([k, 名]) =>
             h('button', {
               key: k,
@@ -2192,14 +2192,14 @@ window.__ModuleLoader__.load({
               },
             }, 名)),
           h('span', { style: { flex: 1 } }),
-          错 ? h('span', { style: { color: '#ff9b8a', fontSize: 11.5, marginRight: 10 } }, 错) : null,
-          h('span', { style: { fontSize: 11.5, opacity: 0.4 } },
+          错 ? h('span', { style: { color: '#ff9b8a', fontSize: 13, marginRight: 10 } }, 错) : null,
+          h('span', { style: { fontSize: 13, opacity: 0.4 } },
             (现在会话 ? 现在会话.名 + ' · ' : '') + (图 && !图.空 ? 图.统计.星 + ' 颗星' : '还没有星')),
         ),
         // 主体
         h('div', { style: { flex: 1, display: 'flex', minHeight: 0 } },
           h('div', { style: { position: 'relative', flex: 1, minWidth: 0 } },
-            加载 ? h('div', { style: 居中 }, h('span', { style: { fontSize: 12.5, opacity: 0.5 } }, '正在把档案摊开…')) : null,
+            加载 ? h('div', { style: 居中 }, h('span', { style: { fontSize: 14, opacity: 0.5 } }, '正在把档案摊开…')) : null,
             页 === '图'
               ? h(星图, { 图, 选中, 设选中 })
               : null,
@@ -2225,11 +2225,11 @@ window.__ModuleLoader__.load({
           // 右侧会话栏
           h('div', { style: 会话栏 },
             h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '15px 15px 8px' } },
-              h('span', { style: { fontSize: 10.5, letterSpacing: 0.8, color: 'rgba(194,211,242,0.48)' } }, '会话'),
-              h('span', { style: { fontSize: 8.5, color: 'rgba(174,193,226,0.28)' } }, '长按可排序')) ,
+              h('span', { style: { fontSize: 12.5, letterSpacing: 0.8, color: 'rgba(194,211,242,0.48)' } }, '会话'),
+              h('span', { style: { fontSize: 10, color: 'rgba(174,193,226,0.28)' } }, '长按可排序')) ,
             会话们.length === 0
-              ? h('div', { style: { fontSize: 11.5, opacity: 0.35, padding: '4px 12px', lineHeight: 1.7 } },
-                  '还没有档案。在 ~/.dsh/xingxi/会话/<会话id>/ 里放 .md 就有星了。')
+              ? h('div', { style: { fontSize: 13, opacity: 0.35, padding: '4px 12px', lineHeight: 1.7 } },
+                  '还没有档案。在 ~/.dsh/xingxi/会话/<会话id>/ 里放 .md 就有星了')
               : 会话们.map((s) =>
                   h('div', {
                     key: s.id,
@@ -2268,14 +2268,14 @@ window.__ModuleLoader__.load({
                         width: 6, height: 6, borderRadius: 99, flex: 'none',
                         background: s.有 ? '#9ed0ff' : 'rgba(150,170,210,0.35)',
                       } }),
-                      h('span', { style: { fontSize: 12, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, s.名),
+                      h('span', { style: { fontSize: 13.5, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, s.名),
                       // ⭐ 0.1.6：DSH 侧栏里那栏「未分组」的会话（不属于任何工作区）
                       s.未分组
-                        ? h('span', { style: { flex: 'none', fontSize: 9.5, padding: '1px 5px', borderRadius: 6, background: 'rgba(150,170,210,0.12)', color: 'rgba(186,205,236,0.55)' } }, '未分组')
+                        ? h('span', { style: { flex: 'none', fontSize: 11.5, padding: '1px 5px', borderRadius: 6, background: 'rgba(150,170,210,0.12)', color: 'rgba(186,205,236,0.55)' } }, '未分组')
                         : null,
-                      h('span', { 'aria-hidden': true, style: { flex: 'none', fontSize: 12, letterSpacing: -2, opacity: 拖会话 === s.id ? 0.78 : 0.23, color: 'rgba(198,216,247,0.8)', cursor: 'grab', transition: 'opacity .15s ease' } }, '⠿')),
+                      h('span', { 'aria-hidden': true, style: { flex: 'none', fontSize: 13.5, letterSpacing: -2, opacity: 拖会话 === s.id ? 0.78 : 0.23, color: 'rgba(198,216,247,0.8)', cursor: 'grab', transition: 'opacity .15s ease' } }, '⠿')),
 
-                    h('div', { style: { fontSize: 10.5, opacity: 0.34, marginLeft: 13 } },
+                    h('div', { style: { fontSize: 12.5, opacity: 0.34, marginLeft: 13 } },
                       s.有 ? 说重(s.字) : '未绑定文件夹'),
                   ),
                 )),
@@ -2291,9 +2291,9 @@ window.__ModuleLoader__.load({
       } catch (e) {
         return h('div', { style: 详情 },
           h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
-            h('span', { style: { fontSize: 13, fontWeight: 600, flex: 1 } }, '这颗星打不开'),
+            h('span', { style: { fontSize: 14.5, fontWeight: 600, flex: 1 } }, '这颗星打不开'),
             h('button', { style: { ...小按钮, padding: '1px 8px' }, onClick: 关 }, '×')),
-          h('div', { style: { fontSize: 11, opacity: 0.5, marginTop: 6, lineHeight: 1.7 } },
+          h('div', { style: { fontSize: 12.5, opacity: 0.5, marginTop: 6, lineHeight: 1.7 } },
             String((e && e.message) || e)))
       }
     }
@@ -2319,7 +2319,7 @@ window.__ModuleLoader__.load({
           return {
             ok: false,
             原因: r.status === 404
-              ? '宿主还是旧版本（新接口没挂上）—— 重启一次 DSH 再来。'
+              ? '宿主还是旧版本（新接口没挂上）—— 重启一次 DSH 再来'
               : '返回的不是 JSON：' + String(文 || '').slice(0, 80),
           }
         }
@@ -2388,15 +2388,15 @@ window.__ModuleLoader__.load({
       return h('div', { style: { ...详情, borderColor: 透明(色, 0.24), boxShadow: `0 18px 50px rgba(0,0,0,0.5), 0 0 30px ${透明(色, 0.08)}` } },
         h('div', { style: { display: 'flex', alignItems: 'center', gap: 9, marginBottom: 10 } },
           h('i', { style: { width: 9, height: 9, borderRadius: 99, background: 色, flex: 'none', boxShadow: `0 0 12px ${透明(色, 0.58)}` } }),
-          h('span', { style: { fontSize: 14, fontWeight: 600, letterSpacing: 0.1, flex: 1, lineHeight: 1.5 } }, 名),
+          h('span', { style: { fontSize: 14.5, fontWeight: 600, letterSpacing: 0.1, flex: 1, lineHeight: 1.5 } }, 名),
           h('button', { style: { ...小按钮, padding: '2px 8px', borderRadius: 7, color: 'rgba(222,234,255,0.75)' }, onClick: 关 }, '×')),
-        h('div', { style: { fontSize: 10.5, letterSpacing: 0.25, color: 透明(色, 0.85), marginBottom: 8, paddingLeft: 18 } },
+        h('div', { style: { fontSize: 12.5, letterSpacing: 0.25, color: 透明(色, 0.85), marginBottom: 8, paddingLeft: 18 } },
           星.kind === 'card'
             ? (星.chapter ? '记忆 · ' + (星.chapterName || 章名表[星.chapter] || '') : '记忆' + (星.chapterName ? ' · ' + 星.chapterName : ''))
             : '日记 · ' + 星.date),
         h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, marginBottom: 9, paddingLeft: 18 } },
           h('button', {
-            style: { ...小按钮, padding: '3px 9px', fontSize: 10.5 },
+            style: { ...小按钮, padding: '3px 9px', fontSize: 12.5 },
             onClick: () => {
               设错('')
               设草稿(String((星 && 星.text) || ''))
@@ -2406,18 +2406,18 @@ window.__ModuleLoader__.load({
           是日记
             ? null
             : h('button', {
-                style: { ...小按钮, padding: '3px 9px', fontSize: 10.5, color: 'rgba(238,168,168,0.9)' },
+                style: { ...小按钮, padding: '3px 9px', fontSize: 12.5, color: 'rgba(238,168,168,0.9)' },
                 onClick: 删,
               }, '删这条'),
           h('span', { style: { flex: 1 } }),
           改着
             ? h('button', {
-                style: { ...小按钮, padding: '3px 10px', fontSize: 10.5, color: 'rgba(170,226,190,0.95)' },
+                style: { ...小按钮, padding: '3px 10px', fontSize: 12.5, color: 'rgba(170,226,190,0.95)' },
                 onClick: 存,
               }, 忙 ? '存着…' : '存回去')
             : null),
         错
-          ? h('div', { style: { fontSize: 10.5, color: 'rgba(240,150,150,0.92)', marginBottom: 8, paddingLeft: 18, lineHeight: 1.7 } }, 错)
+          ? h('div', { style: { fontSize: 12.5, color: 'rgba(240,150,150,0.92)', marginBottom: 8, paddingLeft: 18, lineHeight: 1.7 } }, 错)
           : null,
         星.小标题们 && 星.小标题们.length
           ? h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 8 } },
@@ -2430,12 +2430,12 @@ window.__ModuleLoader__.load({
               spellCheck: false,
               style: {
                 flex: 1, minHeight: 180, resize: 'none', outline: 'none',
-                fontFamily: 'inherit', fontSize: 12.5, lineHeight: 1.8,
+                fontFamily: 'inherit', fontSize: 14, lineHeight: 1.8,
                 color: '#e6eeff', background: 'rgba(8,13,24,0.72)',
                 border: '1px solid rgba(157,185,240,0.18)', borderRadius: 9, padding: '10px 12px',
               },
             })
-          : h('div', { style: { flex: 1, overflowY: 'auto', fontSize: 12.5, lineHeight: 1.85, opacity: 0.88, paddingRight: 4 } },
+          : h('div', { style: { flex: 1, overflowY: 'auto', fontSize: 14, lineHeight: 1.85, opacity: 0.88, paddingRight: 4 } },
               正文段落(星.text).map((p, i) => h('p', { key: i, style: { margin: '0 0 10px' } }, p))),
       )
     }
@@ -2483,7 +2483,7 @@ window.__ModuleLoader__.load({
       boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
     }
     const 页签 = {
-      border: '1px solid transparent', borderRadius: 8, padding: '6px 13px', fontSize: 12.5,
+      border: '1px solid transparent', borderRadius: 8, padding: '6px 13px', fontSize: 14,
       cursor: 'pointer', fontFamily: 'inherit', transition: 'all .16s',
       letterSpacing: 0.15,
     }
@@ -2497,14 +2497,14 @@ window.__ModuleLoader__.load({
     }
     const 小按钮 = {
       background: 'linear-gradient(135deg, rgba(130,158,211,0.13), rgba(105,126,174,0.08))', color: 'rgba(220,232,255,0.84)',
-      border: '1px solid rgba(153,181,232,0.18)', borderRadius: 8, fontSize: 11.5,
+      border: '1px solid rgba(153,181,232,0.18)', borderRadius: 8, fontSize: 13,
       cursor: 'pointer', fontFamily: 'inherit', transition: 'all .16s ease',
       boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.035)',
     }
     const 主按钮 = {
       background: 'linear-gradient(120deg, rgba(84,153,230,0.28), rgba(132,104,217,0.2))', color: '#e1edff',
       border: '1px solid rgba(139,183,245,0.34)', borderRadius: 9,
-      padding: '9px 23px', fontSize: 12.5, fontFamily: 'inherit',
+      padding: '9px 23px', fontSize: 14, fontFamily: 'inherit',
       cursor: 'pointer', letterSpacing: 0.5, transition: 'all .18s ease',
       boxShadow: '0 6px 18px rgba(48,94,158,0.14), inset 0 1px 0 rgba(255,255,255,0.06)',
     }
@@ -2518,11 +2518,11 @@ window.__ModuleLoader__.load({
       display: 'flex', alignItems: 'center', gap: 12, minHeight: 36,
       borderTop: '1px solid rgba(140,170,230,0.065)',
     }
-    const 标式 = { width: 68, flex: 'none', fontSize: 11.5, opacity: 0.45, letterSpacing: 0.3 }
-    const 值式 = { flex: 1, fontSize: 12.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }
-    const 注式 = { fontSize: 10.5, opacity: 0.3, flex: 'none' }
+    const 标式 = { width: 68, flex: 'none', fontSize: 13, opacity: 0.45, letterSpacing: 0.3 }
+    const 值式 = { flex: 1, fontSize: 14, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }
+    const 注式 = { fontSize: 12.5, opacity: 0.3, flex: 'none' }
     const 小标签 = {
-      fontSize: 10.5, padding: '2px 7px', borderRadius: 6,
+      fontSize: 12.5, padding: '2px 7px', borderRadius: 6,
       background: 'rgba(140,170,230,0.13)', color: 'rgba(226,236,255,0.72)',
     }
     const 详情 = {
@@ -2561,7 +2561,7 @@ window.__ModuleLoader__.load({
               const e = this.state.错
               return h(
                 'div',
-                { style: { padding: 20, color: '#ff9a9a', fontSize: 12.5, lineHeight: 1.7, whiteSpace: 'pre-wrap' } },
+                { style: { padding: 20, color: '#ff9a9a', fontSize: 14, lineHeight: 1.7, whiteSpace: 'pre-wrap' } },
                 '星汐渲染出错：',
                 String((e && e.message) || e),
                 String.fromCharCode(10, 10),
