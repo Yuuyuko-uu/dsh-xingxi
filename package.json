@@ -37,6 +37,23 @@
     "LICENSE"
   ],
   "dsh": {
+    "dataDirsVersion": 2,
+    "dataDirs": [
+      {
+        "id": "dsh-xingxi-archive",
+        "root": "dshHome",
+        "path": "xingxi",
+        "role": "config",
+        "label": {
+          "zh": "星系记忆档案",
+          "en": "Xingxi memory archive"
+        },
+        "exclude": [
+          "*.lock",
+          "*.tmp"
+        ]
+      }
+    ],
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
